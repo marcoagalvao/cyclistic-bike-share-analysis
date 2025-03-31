@@ -48,22 +48,56 @@
 ## 📊 Análises Realizadas
 
 ### 1. 📈 Duração Média das Viagens
-Usuários casuais fazem viagens mais longas, mas menos frequentes. Já os membros usam com mais constância, mas com menor tempo de uso médio.
+
+Usuários casuais realizam viagens mais longas do que os membros anuais.  
+Isso pode indicar uso recreativo por parte dos casuais, enquanto os membros utilizam para deslocamentos rápidos no dia a dia.
+
+![Duração Média das Viagens](duracao_media_das_viagens.png)
+
+---
 
 ### 2. 📅 Dias da Semana Mais Populares
-Membros utilizam mais durante a semana (especialmente terça a quinta), indicando uso para deslocamentos. Casuais aparecem mais em menor volume e de forma distribuída.
 
-### 3. ⏰ Horários Mais Comuns
-Membros anuais têm picos de uso às 8h e 17h (provavelmente trabalho). Casuais usam mais entre 12h e 17h.
+Membros utilizam mais durante os dias úteis (com destaque para quarta e quinta-feira), sugerindo deslocamento para o trabalho.  
+Casuais se distribuem mais no final de semana, o que reforça o uso recreativo.
+
+![Dias Populares](dias_populares.png)
+
+---
+
+### 3. ⏰ Horários Mais Comuns das Viagens
+
+Membros têm picos de uso às 8h e 17h (horários típicos de ida e volta do trabalho).  
+Casuais têm maior concentração no meio do dia e início da tarde.
+
+![Horários Mais Comuns](horarios_mais_comuns.png)
+
+---
 
 ### 4. 🚲 Tipo de Bicicleta Mais Usado
-Tanto membros quanto casuais preferem bicicletas elétricas. Classic bikes vêm em segundo lugar.
+
+Bicicletas elétricas são preferidas por ambos os grupos, com destaque maior entre os membros.  
+Classic bikes vêm em seguida.
+
+![Tipos de Bicicleta](tipos_de_bicicleta.png)
+
+---
 
 ### 5. 🗺️ Estações Mais Populares
-Estações centrais aparecem no topo para ambos os grupos. O termo “Unknown” aparece com destaque, indicando possíveis falhas na coleta dos dados de estação.
+
+As estações “Unknown” aparecem em destaque, indicando registros incompletos.  
+Fora isso, as estações centrais da cidade são as mais utilizadas.
+
+![Estações Populares](estacoes_partida_populares.png)
+
+---
 
 ### 6. ⌛ Custo-Benefício (Tempo Total de Uso)
-Membros anuais acumulam muito mais horas de uso, mostrando que o plano é vantajoso para quem utiliza com frequência.
+
+Membros acumulam muito mais horas de uso, confirmando que o plano anual é vantajoso para usuários frequentes.
+
+![Custo Benefício](custo_beneficio.png)
+
 
 ---
 
