@@ -1,0 +1,27 @@
+# Data (downloaded and generated locally, never versioned)
+data/
+
+# Virtual environments
+.venv/
+venv/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local secrets
+.env
+.env.local
+.streamlit/secrets.toml
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
