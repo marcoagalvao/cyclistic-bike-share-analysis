@@ -148,7 +148,9 @@ the data and bias the bike-type and timing results. They are only left out of st
 ## Repository structure
 
 ```text
-├── .github/workflows/ci.yml     # Ruff + pytest on every push and pull request
+├── .github/workflows/
+│   ├── ci.yml                   # Ruff + pytest on every push and pull request
+│   └── keep-alive.yml           # Wakes and checks the live app twice a day
 ├── app/
 │   ├── streamlit_app.py         # Dashboard: filters, charts, map, opportunity, quality log
 │   └── data/                    # Small marts built by the pipeline (versioned, ~0.6 MB)
@@ -159,6 +161,7 @@ the data and bias the bike-type and timing results. They are only left out of st
 │   └── cyclistic_case_study.ipynb  # Narrative analysis, executed with outputs
 ├── scripts/
 │   ├── download_data.py         # Latest 12 months from the Divvy bucket -> data/raw/
+│   ├── wake_streamlit.py        # Keep-alive health check run twice a day by GitHub Actions
 │   ├── capture_screenshots.py   # Dashboard screenshots (Playwright)
 │   └── make_social_preview.py   # GitHub social preview image
 ├── sql/                         # DuckDB pipeline, one readable file per step
