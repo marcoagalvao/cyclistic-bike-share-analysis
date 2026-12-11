@@ -91,3 +91,24 @@ def test_station_summary_casual_share():
     assert pier["casual_share"] == pytest.approx(0.75)
     assert pier["casual_weekend_trips"] == 20
     assert summary.iloc[0]["station_name"] == "Navy Pier"
+
+
+def test_commuter_and_leisure_stations_split():
+    stations = pd.DataFrame(
+        {
+            "month": pd.to_datetime(["2026-07-01"] * 3),
+            "rider_type": ["casual", "casual", "member"],
+            "rideable_type": ["classic_bike"] * 3,
+            "station_name": ["Navy Pier", "Canal St & Madison St", "Canal St & Madison St"],
+            "lat": [41.89, 41.88, 41.88],
+            "lng": [-87.60, -87.64, -87.64],
+            "trips": [100, 20, 80],
+            "weekend_trips": [70, 2, 5],
+            "commute_like_trips": [12, 10, 50],
+        }
+    )
+    commuter = metrics.commuter_stations(stations, min_commute_share=0.3)
+    assert commuter["station_name"].tolist() == ["Canal St & Madison St"]
+    assert commuter.loc[0, "commute_like_share"] == pytest.approx(0.5)
+    leisure = metrics.leisure_stations(stations, n=1)
+    assert leisure["station_name"].tolist() == ["Navy Pier"]

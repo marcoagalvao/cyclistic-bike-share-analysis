@@ -237,3 +237,52 @@ def station_map(summary: pd.DataFrame, min_casual_trips: int = 200, title: str |
         font={"family": FONT, "color": TEXT},
     )
     return fig
+
+
+def station_map_static(summary: pd.DataFrame, min_casual_trips: int = 200, title: str | None = None) -> go.Figure:
+    """Tile-free version of ``station_map`` for static export (notebook, README).
+
+    Longitude is scaled by cos(latitude) so distances keep their proportions.
+    """
+    df = summary[summary["casual"] >= min_casual_trips].sort_values("casual")
+    fig = go.Figure(
+        go.Scatter(
+            x=df["lng"],
+            y=df["lat"],
+            mode="markers",
+            marker={
+                "size": df["casual"],
+                "sizemode": "area",
+                "sizeref": 2.0 * df["casual"].max() / (26**2),
+                "sizemin": 2,
+                "color": df["casual_share"],
+                "colorscale": [[0, "#c9dcf3"], [0.5, "#f8b48f"], [1, "#b8400c"]],
+                "cmin": 0,
+                "cmax": 1,
+                "line": {"color": "white", "width": 0.5},
+                "colorbar": {"title": "Casual<br>share", "tickformat": ".0%", "thickness": 12},
+            },
+            text=df["station_name"],
+            hovertemplate="<b>%{text}</b><extra></extra>",
+        )
+    )
+    # Label the busiest stations to the east, over the lake, stacked so they never overlap.
+    labelled = df.nlargest(6, "casual").sort_values("lat", ascending=False).reset_index(drop=True)
+    for i, row in labelled.iterrows():
+        fig.add_annotation(
+            x=row["lng"],
+            y=row["lat"],
+            text=row["station_name"],
+            showarrow=True,
+            arrowhead=0,
+            ax=150,
+            ay=-110 + 45 * i,
+            xanchor="left",
+            font={"size": 12, "color": TEXT},
+            arrowcolor=MUTED,
+        )
+    fig = _style(fig, title)
+    fig.update_xaxes(visible=False)
+    fig.update_yaxes(visible=False, scaleanchor="x", scaleratio=1 / 0.745)  # cos(41.9 deg)
+    fig.update_layout(plot_bgcolor="#f7f7f5")
+    return fig

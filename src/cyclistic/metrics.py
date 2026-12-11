@@ -171,3 +171,27 @@ def implied_riders(commute_trips: int, trips_per_rider_per_year: Iterable[int]) 
         for k in trips_per_rider_per_year
     ]
     return pd.DataFrame(rows)
+
+
+def commuter_stations(stations: pd.DataFrame, min_commute_share: float = 0.30, n: int = 10) -> pd.DataFrame:
+    """Stations where casual riders behave like commuters.
+
+    Ranked by casual commute-like trips, keeping only stations where those
+    trips are at least ``min_commute_share`` of the station's casual trips.
+    This separates commuter hubs from tourist spots that are busy at rush hour.
+    """
+    casual = stations[stations["rider_type"] == "casual"]
+    out = casual.groupby("station_name", as_index=False)[["trips", "commute_like_trips"]].sum()
+    out["commute_like_share"] = out["commute_like_trips"] / out["trips"]
+    out = out[out["commute_like_share"] >= min_commute_share]
+    out = out.rename(columns={"trips": "casual_trips", "commute_like_trips": "casual_commute_like_trips"})
+    return out.nlargest(n, "casual_commute_like_trips").reset_index(drop=True)
+
+
+def leisure_stations(stations: pd.DataFrame, n: int = 10) -> pd.DataFrame:
+    """Stations with the most casual weekend trips."""
+    casual = stations[stations["rider_type"] == "casual"]
+    out = casual.groupby("station_name", as_index=False)[["trips", "weekend_trips"]].sum()
+    out["weekend_share"] = out["weekend_trips"] / out["trips"]
+    out = out.rename(columns={"trips": "casual_trips", "weekend_trips": "casual_weekend_trips"})
+    return out.nlargest(n, "casual_weekend_trips").reset_index(drop=True)
