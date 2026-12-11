@@ -1,0 +1,8 @@
+# Development: tests, lint, notebook execution and static chart export
+-r requirements.txt
+pytest>=8
+ruff>=0.6
+jupyter>=1.0
+nbconvert>=7
+ipykernel>=6
+kaleido>=1.0

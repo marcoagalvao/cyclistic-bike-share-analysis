@@ -74,10 +74,7 @@ def download_month(month: str, dest: Path, force: bool = False) -> Path:
     with urllib.request.urlopen(url, timeout=300) as resp:
         payload = resp.read()
     with zipfile.ZipFile(io.BytesIO(payload)) as archive:
-        members = [
-            m for m in archive.namelist()
-            if m.endswith(".csv") and not m.startswith("__MACOSX")
-        ]
+        members = [m for m in archive.namelist() if m.endswith(".csv") and not m.startswith("__MACOSX")]
         if len(members) != 1:
             raise RuntimeError(f"Expected one CSV in {url}, found {members}")
         # Write under a fixed name: never trust paths stored inside the archive.

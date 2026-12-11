@@ -1,0 +1,6 @@
+# Runtime dependencies (Streamlit app + pipeline)
+duckdb>=1.2
+pandas>=2.2
+pyarrow>=17
+plotly>=6.0
+streamlit>=1.40

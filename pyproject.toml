@@ -1,0 +1,18 @@
+[project]
+name = "cyclistic-bike-share-analysis"
+version = "1.0.0"
+description = "How casual riders and annual members use Chicago's bike share, and which casual riders to convert."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
