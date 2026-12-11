@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from cyclistic import charts, metrics  # noqa: E402
 from cyclistic.config import BIKE_LABELS, RIDER_LABELS  # noqa: E402
 
-REPO_URL = "https://github.com/marcoagalvao/projeto-final-coursera"
+REPO_URL = "https://github.com/marcoagalvao/cyclistic-bike-share-analysis"
 
 st.set_page_config(page_title="Cyclistic Bike-Share Analysis", page_icon=":bike:", layout="wide")
 

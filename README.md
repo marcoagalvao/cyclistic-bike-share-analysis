@@ -4,7 +4,7 @@
 
 ### How casual riders and annual members use Chicago's bike share, and which casual riders to convert
 
-[![CI — Lint & Tests](https://github.com/marcoagalvao/projeto-final-coursera/actions/workflows/ci.yml/badge.svg)](https://github.com/marcoagalvao/projeto-final-coursera/actions/workflows/ci.yml)
+[![CI — Lint & Tests](https://github.com/marcoagalvao/cyclistic-bike-share-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/marcoagalvao/cyclistic-bike-share-analysis/actions/workflows/ci.yml)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-0B5D6B?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![SQL · DuckDB](https://img.shields.io/badge/SQL-DuckDB-0B5D6B?style=flat-square&logo=duckdb&logoColor=white)](sql/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Open%20Live%20App-157A5C?style=flat-square&logo=streamlit&logoColor=white)](https://cyclistic-bike-share-analysis.streamlit.app/)
