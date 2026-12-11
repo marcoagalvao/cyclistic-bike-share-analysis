@@ -1,5 +1,5 @@
 # Data (downloaded and generated locally, never versioned)
-data/
+/data/
 
 # Virtual environments
 .venv/
